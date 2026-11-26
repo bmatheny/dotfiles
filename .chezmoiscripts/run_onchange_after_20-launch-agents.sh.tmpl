@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+# vim: set ft=zsh:
+
+# (Re)loads the LaunchAgents this repo manages whenever one of them changes.
+# {{- if eq .chezmoi.os "darwin" }}
+# net.mobocracy.brew-cleanup hash: {{ include "private_Library/LaunchAgents/net.mobocracy.brew-cleanup.plist.tmpl" | sha256sum }}
+# {{- end }}
+
+if [[ "$(uname)" != Darwin ]]; then
+  exit 0
+fi
+
+for label in net.mobocracy.brew-cleanup; do
+  plist="$HOME/Library/LaunchAgents/$label.plist"
+  [[ -f "$plist" ]] || continue
+  launchctl bootout "gui/$UID/$label" 2>/dev/null
+  launchctl bootstrap "gui/$UID" "$plist" || echo "Failed to load $label"
+done
+
+exit 0

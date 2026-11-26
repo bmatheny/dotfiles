@@ -5,4 +5,5 @@ install.sh
 support/
 {{ if ne .chezmoi.os "darwin" }}
 Drive
+Library
 {{ end }}

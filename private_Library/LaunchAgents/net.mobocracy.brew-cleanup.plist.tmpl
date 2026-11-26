@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+{{- /* Weekly `brew cleanup`. Homebrew stages cask installs in its own prefix
+       (var/homebrew/tmp/.caskroom) and keeps old formula versions; only a cleanup
+       removes them, and between its 30-day automatic runs they reached 9 GB
+       (2026-11-25). brew runs directly, not through zsh: ~/.zshenv would point
+       HOMEBREW_CACHE at the external cache drive, which macOS blocks background
+       jobs from writing ("Operation not permitted"). Loaded by
+       .chezmoiscripts/run_onchange_after_20-launch-agents.sh.tmpl. */}}
+{{- $brew := lookPath "brew" }}
+{{- if not $brew }}{{ $brew = ternary "/opt/homebrew/bin/brew" "/usr/local/bin/brew" (eq .chezmoi.arch "arm64") }}{{ end }}
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>net.mobocracy.brew-cleanup</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{ $brew }}</string>
+    <string>cleanup</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOMEBREW_NO_AUTO_UPDATE</key>
+    <string>1</string>
+    <key>HOMEBREW_NO_ENV_HINTS</key>
+    <string>1</string>
+  </dict>
+  <!-- Sundays 03:37 local time; a Mac asleep then runs it on wake. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>0</integer>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>37</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>{{ .chezmoi.homeDir }}/Library/Logs/brew-cleanup.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{ .chezmoi.homeDir }}/Library/Logs/brew-cleanup.log</string>
+</dict>
+</plist>
