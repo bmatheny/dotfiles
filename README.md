@@ -39,9 +39,10 @@ For day to day tweaks and adjustments, these are the locations to put things.
 
 ## Packages
 
-Be sure to put new packages to be installed in `~/.config/bmatheny/Brewfile` and
-any new ruby gems to be installed in `~/.config/bmatheny/Gemfile`. These will be
-part of a small number of files that will be managed outside of the repository.
+Mac software (Homebrew and App Store installs) comes from my private automation
+repo's `playbooks/mac.yml`, not from here. Ruby gems still go in
+`support/packages/Gemfile`, or `~/.config/bmatheny/Gemfile` for ones that stay
+outside of the repository.
 
 ## tmux
 
