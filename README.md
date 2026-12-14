@@ -94,8 +94,7 @@ You can find externally sourced software in `.chezmoiexternal.toml`. These are:
 * My prezto fork
 * plug.vim plugin manager
 
-Although, if you have not installed homebrew and chezmoi, those will be sourced
-as well.
+Although, if you have not installed chezmoi, it will be sourced as well.
 
 ## Scripts
 
